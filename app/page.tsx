@@ -1,6 +1,5 @@
 "use client";
-
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect, type FormEvent } from "react";
 
 const products = [
   {
@@ -26,7 +25,71 @@ const products = [
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [productIndex, setProductIndex] = useState(0);
-    const touchStartX = useRef<number | null>(null);
+  const touchStartX = useRef<number | null>(null);
+  const [enquiryMessage, setEnquiryMessage] = useState("");
+
+  const [isSending, setIsSending] = useState(false);
+const [formStatus, setFormStatus] = useState("");
+
+async function handleEnquirySubmit(
+  event: FormEvent<HTMLFormElement>
+) {
+  event.preventDefault();
+
+  const form = event.currentTarget;
+  setIsSending(true);
+  setFormStatus("");
+
+  const formData = new FormData(form);
+
+  const payload = {
+    name: formData.get("Name"),
+    email: formData.get("Email"),
+    phone: formData.get("Phone"),
+    message: formData.get("Message"),
+  };
+
+  try {
+    const response = await fetch("/api/send", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(payload),
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.error || "Email sending failed");
+    }
+
+    setFormStatus("Enquiry sent successfully!");
+    form.reset();
+    setEnquiryMessage("");
+  } catch (error) {
+    setFormStatus(
+      error instanceof Error ? error.message : "Something went wrong"
+    );
+  } finally {
+    setIsSending(false);
+  }
+}
+
+useEffect(() => {
+  const params = new URLSearchParams(window.location.search);
+
+  const product = params.get("product");
+  const grade = params.get("grade");
+  const productGrade = params.get("productGrade");
+
+  if (product) {
+    setEnquiryMessage(
+      `Product: ${product}\nGrade: ${grade || ""}\nProduct Grade: ${productGrade || ""}\n\n`
+    );
+  }
+}, []);
+
     
   return (
     <main className="min-h-screen bg-white text-slate-900">
@@ -108,7 +171,7 @@ export default function Home() {
   <div className="absolute -right-20 -top-20 h-96 w-96 rounded-full border-[50px] border-white/5" />
   <div className="absolute bottom-0 right-1/4 h-64 w-64 rounded-full bg-orange-500/10 blur-3xl" />
 
-  <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-5 py-16 sm:px-6 sm:py-20 md:grid-cols-2 md:gap-12 md:py-36">
+  <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-5 py-10 sm:px-6 sm:py-16 md:grid-cols-2 md:gap-12 md:py-36">
 
     {/* Hero Content */}
     <div>
@@ -171,7 +234,7 @@ export default function Home() {
 
       
 {/* About */}
-<section id="about" className="bg-white px-6 py-24">
+<section id="about" className="bg-white px-6 py-12 md:py-24">
   <div className="mx-auto grid max-w-7xl items-center gap-14 md:grid-cols-2">
 
     {/* Factory Image */}
@@ -240,13 +303,10 @@ export default function Home() {
 
 
 {/* Products */}
-<section id="products" className="bg-[#f5f7fa] px-6 py-24">
+<section id="products" className="bg-[#f5f7fa] px-6 pt-8 pb-16 md:py-24">
   <div className="mx-auto max-w-7xl">
 
     <div className="text-center">
-      <p className="font-bold tracking-[0.25em] text-orange-500">
-        WHAT WE OFFER
-      </p>
       <h2 className="mt-4 text-4xl font-black text-[#102b46]">
         Our Products
       </h2>
@@ -539,12 +599,9 @@ export default function Home() {
         </h3>
 
         <form
-          action="mailto:info@indraspolymers.com"
-          method="post"
-          encType="text/plain"
+          onSubmit={handleEnquirySubmit}
           className="mt-8 space-y-5"
         >
-
           <div>
             <label className="mb-2 block text-sm font-semibold">
               Full Name
@@ -590,6 +647,8 @@ export default function Home() {
             <textarea
               name="Message"
               rows={4}
+              value={enquiryMessage}
+              onChange={(e) => setEnquiryMessage(e.target.value)}
               placeholder="Tell us about your requirement..."
               required
               className="w-full rounded-lg border border-slate-300 px-4 py-3 outline-none focus:border-orange-500"
@@ -598,10 +657,17 @@ export default function Home() {
 
           <button
             type="submit"
-            className="w-full rounded-lg bg-orange-500 px-6 py-4 font-bold text-white transition hover:bg-orange-600"
+            disabled={isSending}
+            className="w-full rounded-lg bg-orange-500 px-6 py-4 font-bold text-white transition hover:bg-orange-600 disabled:opacity-50"
           >
-            Send Enquiry →
+            {isSending ? "Sending..." : "Send Enquiry →"}
           </button>
+
+          {formStatus && (
+            <p className="mt-3 text-sm font-semibold">
+              {formStatus}
+            </p>
+          )}
 
         </form>
       </div>
