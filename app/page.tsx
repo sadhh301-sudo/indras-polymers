@@ -10,27 +10,79 @@ export default function Home() {
 
   const productsSliderRef = useRef<HTMLDivElement>(null);
 
-  function handleEnquirySubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+  
+async function handleEnquirySubmit(event: FormEvent<HTMLFormElement>) {
+  event.preventDefault();
+
+  // Form reference
+  const form = event.currentTarget;
+
+  setFormStatus("Sending enquiry...");
+
+  const formData = new FormData(form);
+
+  const enquiry = {
+    name: formData.get("Name"),
+    email: formData.get("Email"),
+    phone: formData.get("Phone"),
+    message: enquiryMessage,
+  };
+
+  try {
+    const response = await fetch("/api/send", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(enquiry),
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.error || "Email sending failed");
+    }
+
+    if (result.success) {
+      setFormStatus("Enquiry sent successfully!");
+      setEnquiryMessage("");
+      form.reset();
+    } else {
+      throw new Error("Email sending failed. Please try again.");
+    }
+
+  } catch (error) {
+    console.error("Enquiry Error:", error);
 
     setFormStatus(
-      "Email sending is currently unavailable. Please contact us at info@indraspolymers.com."
+      error instanceof Error
+        ? error.message
+        : "Something went wrong. Please try again."
     );
   }
+}
 
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
 
-    const product = params.get("product");
-    const grade = params.get("grade");
-    const productGrade = params.get("productGrade");
+  
+useEffect(() => {
+  const params = new URLSearchParams(window.location.search);
 
-    if (product) {
-      setEnquiryMessage(
-        `Product: ${product}\nGrade: ${grade || ""}\nProduct Grade: ${productGrade || ""}\n\n`
-      );
-    }
-  }, []);
+  const selectedProducts = params.get("selectedProducts");
+
+  const product = params.get("product");
+  const grade = params.get("grade");
+  const productGrade = params.get("productGrade");
+
+  if (selectedProducts) {
+    setEnquiryMessage(
+      `I am interested in the following products:\n${selectedProducts}\n\n`
+    );
+  } else if (product) {
+    setEnquiryMessage(
+      `Product: ${product}\nGrade: ${grade || ""}\nProduct Grade: ${productGrade || ""}\n\n`
+    );
+  }
+}, []);
 
   return (
     <main className="min-h-screen bg-white text-slate-900">
