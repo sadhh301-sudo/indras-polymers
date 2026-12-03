@@ -1,85 +1,16 @@
-
 "use client";
 
 import { useState } from "react";
 import Link from "next/link";
-
-type Product = {
-  name: string;
-  category: string;
-  type: string;
-  price: number;
-  image: string;
-  description: string;
-  grade?: string;
-  gradeCode?: string;
-};
-
-const productImages: Record<string, string> = {
-  H100EY: "https://www.frp-cqdj.com/uploads/PP-2.jpg",
-  H200MK: "https://image.made-in-china.com/202f0j00gUAcomkqlboL/PP-Plastic-Granules-High-Flow-Polypropylene-Plastic-PP-Resin.webp",
-  UHF: "/products/uhf.jpg",
-  SM250N: "https://image.made-in-china.com/2f0j00PesWEYvLYyRr/Bulk-Hanwha-HDPE-Pellets-for-Blow-Molding-High-Density-Polyethylene-Material.webp",
-  H030SG: "https://www.shreenathengineering.in/assets/image/products/pp-ldpe-hdpe-granules2.jpg",
-
-  HD50MA180: "https://www.recyclean.in/wp-content/uploads/2024/03/rudraksh-polychem-hdpe-reprocessed-plastic-granules-7757.jpg",
-  M60075: "https://image.made-in-china.com/2f0j00HPvoGEfIRMpR/HDPE-Blown-Film-Petronas-9255f-Mfr-0-4.webp",
-  B56003: "https://image.made-in-china.com/202f0j00VfSRQYsGITce/HDPE-LDPE-LLDPE-Granules-for-Packing.webp",
-
-  J24FS040: "https://image.made-in-china.com/202f0j00WUpkYZhlvDuL/Virgin-HDPE-LDPE-LLDPE-Resin-Granules-Pellets-Film-Grade.webp",
-  "1070LA17": "https://s.alicdn.com/%40sc04/kf/Hbaf689eb2fd548608868d4a8b3d974462/Virgin-HDPE-LDPE-LLDPE-Granules-Polyethylene-Resin-High-Toughness-Injection-Molding-for-Wire-Cable-Insulation-Sheath.jpg",
-  "16MA400": "https://image.made-in-china.com/2f0j00HPvoGEfIRMpR/HDPE-Blown-Film-Petronas-9255f-Mfr-0-4.webp",
-
-  JF19010: "https://image.made-in-china.com/202f0j00WUpkYZhlvDuL/Virgin-HDPE-LDPE-LLDPE-Resin-Granules-Pellets-Film-Grade.webp",
-  JF18010: "https://image.made-in-china.com/2f0j00HPvoGEfIRMpR/HDPE-Blown-Film-Petronas-9255f-Mfr-0-4.webp",
-  M26500: "https://s.alicdn.com/%40sc04/kf/Hbaf689eb2fd548608868d4a8b3d974462/Virgin-HDPE-LDPE-LLDPE-Granules-Polyethylene-Resin-High-Toughness-Injection-Molding-for-Wire-Cable-Insulation-Sheath.jpg",
-  JF19020: "https://image.made-in-china.com/202f0j00VfSRQYsGITce/HDPE-LDPE-LLDPE-Granules-for-Packing.webp",
-
-  Masterbatch: "https://image.made-in-china.com/2f0j00nYWoHFfRgGgN/LDPE-Red-Masterbatch-13600-High-Density-Red-PE-Color-Masterbatch-HDPE-LDPE-LLDPE-Pellets.webp",
-  Compound: "https://images.squarespace-cdn.com/content/v1/65e6e7e8f4082c2a7c335b7f/7cdf8ee3-057f-4a47-b22c-ce148216231e/Masterbatch_iStock_7zu5.jpg",
-};
-
-const resinGrades = [
-  { grade: "PP", codes: ["H100EY", "H200MK", "UHF", "SM250N", "H030SG"] },
-  { grade: "HDPE", codes: ["HD50MA180", "M60075", "B56003"] },
-  { grade: "LDPE", codes: ["J24FS040", "1070LA17", "16MA400"] },
-  { grade: "LLDPE", codes: ["JF19010", "JF18010", "M26500", "JF19020"] },
-];
-
-const resinProducts: Product[] = resinGrades.flatMap(({ grade, codes }) =>
-  codes.map((code) => ({
-    name: `${grade} Polymer Resin`,
-    category: "Resin",
-    type: "Raw Material",
-    price: 150,
-    image: productImages[code],
-    grade,
-    gradeCode: code,
-    description: `Polymer resin grade ${code} for industrial manufacturing applications.`,
-  }))
-);
-
-const products: Product[] = [
-  {
-    name: "Masterbatches",
-    category: "Masterbatch",
-    type: "Colour",
-    price: 100,
-    image: productImages.Masterbatch,
-    description:
-      "High-quality colour and additive masterbatch solutions for diverse plastic applications.",
-  },
-  ...resinProducts,
-  {
-    name: "Polymer Compounds",
-    category: "Compound",
-    type: "Custom",
-    price: 200,
-    image: productImages.Compound,
-    description:
-      "Customized polymer compound solutions for industrial manufacturing requirements.",
-  },
-];
+import { SiteHeader } from "../components/SiteHeader";
+import { SiteFooter } from "../components/SiteFooter";
+import { PageBanner } from "../components/PageBanner";
+import { FramedSubtitle } from "../components/FramedSubtitle";
+import {
+  catalogProducts,
+  showcaseImages,
+  type CatalogProduct,
+} from "../data/polymers";
 
 function FilterBox({
   title,
@@ -93,14 +24,14 @@ function FilterBox({
   children: React.ReactNode;
 }) {
   return (
-    <div className="rounded-xl border border-gray-200 bg-[#f3f1f1] p-5 shadow-sm">
+    <div className="border border-gray-200 bg-white p-5">
       <button
         type="button"
         onClick={onToggle}
-        className="flex w-full items-center justify-between border-b border-gray-200 pb-3 text-left text-lg font-semibold text-[#102b46]"
+        className="flex w-full items-center justify-between border-b border-gray-200 pb-3 text-left text-base font-bold uppercase tracking-wide text-[#181614]"
       >
         {title}
-        <span className="flex h-7 w-7 items-center justify-center rounded bg-gray-200 text-xl">
+        <span className="flex h-7 w-7 items-center justify-center bg-[#00adee] text-lg font-bold text-white">
           {open ? "−" : "+"}
         </span>
       </button>
@@ -111,21 +42,14 @@ function FilterBox({
 }
 
 export default function ProductsPage() {
-  const [menuOpen, setMenuOpen] = useState(false);
-
   const [categories, setCategories] = useState<string[]>([]);
   const [types, setTypes] = useState<string[]>([]);
   const [grades, setGrades] = useState<string[]>([]);
-
   const [selectedProducts, setSelectedProducts] = useState<string[]>([]);
-
-  const [minPrice, setMinPrice] = useState("0");
-  const [maxPrice, setMaxPrice] = useState("500");
 
   const [categoryOpen, setCategoryOpen] = useState(true);
   const [typeOpen, setTypeOpen] = useState(true);
   const [gradeOpen, setGradeOpen] = useState(true);
-  const [priceOpen, setPriceOpen] = useState(false);
 
   function toggleFilter(
     value: string,
@@ -139,390 +63,334 @@ export default function ProductsPage() {
     );
   }
 
-  function toggleProduct(product: Product) {
-    const productId = product.gradeCode || product.name;
-
-    setSelectedProducts((previous) =>
-      previous.includes(productId)
-        ? previous.filter((item) => item !== productId)
-        : [...previous, productId]
+  function toggleProduct(product: CatalogProduct) {
+    setSelectedProducts((prev) =>
+      prev.includes(product.id)
+        ? prev.filter((item) => item !== product.id)
+        : [...prev, product.id]
     );
   }
-
-  const filteredProducts = products.filter((product) => {
-    const categoryMatch =
-      categories.length === 0 || categories.includes(product.category);
-
-    const typeMatch =
-      types.length === 0 || types.includes(product.type);
-
-    const gradeMatch =
-      grades.length === 0 ||
-      (product.grade !== undefined && grades.includes(product.grade));
-
-    const priceMatch =
-      product.price >= Number(minPrice || 0) &&
-      product.price <= Number(maxPrice || 500);
-
-    return categoryMatch && typeMatch && gradeMatch && priceMatch;
-  });
-
-  const selectedProductDetails = products.filter((product) =>
-    selectedProducts.includes(product.gradeCode || product.name)
-  );
 
   function clearFilters() {
     setCategories([]);
     setTypes([]);
     setGrades([]);
-    setMinPrice("0");
-    setMaxPrice("500");
   }
 
-  const navLinks = [
-    { label: "Home", href: "/" },
-    { label: "About Us", href: "/#about" },
-    { label: "Products", href: "/products" },
-    { label: "Infrastructure", href: "/#infrastructure" },
-    { label: "Contact", href: "/#contact" },
-  ];
+  const filteredProducts = catalogProducts.filter((product) => {
+    const categoryMatch =
+      categories.length === 0 || categories.includes(product.category);
+    const typeMatch = types.length === 0 || types.includes(product.type);
+    const gradeMatch =
+      grades.length === 0 ||
+      (product.grade !== undefined && grades.includes(product.grade));
 
-  const enquiryProducts = selectedProductDetails
-    .map(
-      (product) =>
-        `${product.name}${product.gradeCode ? ` - ${product.gradeCode}` : ""}`
+    return categoryMatch && typeMatch && gradeMatch;
+  });
+
+  const selectedProductDetails = catalogProducts.filter((product) =>
+    selectedProducts.includes(product.id)
+  );
+
+  const quoteSelectionParam = selectedProductDetails
+    .map((product) =>
+      product.gradeCode ? `${product.grade} ${product.gradeCode}` : product.name
     )
-    .join(", ");
+    .join(",");
 
   return (
-    <>
-      {/* Navigation */}
-      <header className="sticky top-0 z-50 border-b border-gray-100 bg-white">
-        <div className="mx-auto flex h-[90px] max-w-7xl items-center justify-between px-5">
-          <Link href="/" className="leading-none">
-            <span className="text-[27px] font-black tracking-tight text-[#102b46]">
-              INDRAS<span className="text-orange-500">.</span>
-            </span>
-            <span className="mt-1 block text-[11px] font-semibold tracking-[3px] text-[#64748b]">
-              POLYMERS
-            </span>
-          </Link>
+    <div className="flex min-h-screen flex-col bg-white text-[#797672]">
+      <SiteHeader />
 
-          <nav className="hidden items-center gap-8 md:flex">
-            {navLinks.map((link) => (
+      <main className="flex-1">
+        <PageBanner title="OUR PRODUCTS" breadcrumb="OUR PRODUCTS" />
+
+        {/* Catalog Intro + Filters + Cards */}
+        <section className="bg-[#f7f7f7] py-16 md:py-20">
+          <div className="mx-auto max-w-7xl px-5">
+            <div className="flex flex-col justify-between gap-6 border-b border-gray-200 pb-10 md:flex-row md:items-end">
+              <div>
+                <FramedSubtitle>Polymer Catalog</FramedSubtitle>
+                <h2 className="mt-4 text-3xl font-black uppercase tracking-tight text-[#181614] sm:text-4xl">
+                  EXPLORE OUR POLYMER GRADES
+                </h2>
+                <p className="mt-3 max-w-2xl text-base leading-7 text-[#797672]">
+                  Filter across Polypropylene (PP, PPCP), Polyethylene (HDPE,
+                  LDPE, LLDPE), Masterbatches, and Polymer Compounds, or add
+                  grades directly to your quote request.
+                </p>
+              </div>
               <Link
-                key={link.label}
-                href={link.href}
-                className={`text-[15px] font-semibold transition hover:text-orange-500 ${
-                  link.label === "Products"
-                    ? "text-orange-500"
-                    : "text-[#111827]"
-                }`}
+                href="/productDetails"
+                className="btn-sweep shrink-0 bg-[#00adee] px-7 py-4 text-center text-sm font-bold uppercase tracking-wider text-white transition"
               >
-                {link.label}
+                Product Details &amp; Datasheets
               </Link>
-            ))}
-          </nav>
+            </div>
 
-          <Link
-            href="/#contact"
-            className="hidden rounded-md bg-orange-500 px-6 py-4 text-sm font-bold text-white transition hover:bg-[#102b46] md:block"
-          >
-            Get a Quote ↗
-          </Link>
-
-          <button
-            onClick={() => setMenuOpen(!menuOpen)}
-            className="text-3xl font-bold text-[#102b46] md:hidden"
-            aria-label="Toggle menu"
-          >
-            {menuOpen ? "×" : "☰"}
-          </button>
-        </div>
-
-        {menuOpen && (
-          <nav className="border-t border-gray-100 bg-white px-5 py-4 shadow-lg md:hidden">
-            {navLinks.map((link) => (
-              <Link
-                key={link.label}
-                href={link.href}
-                onClick={() => setMenuOpen(false)}
-                className={`block border-b border-gray-100 py-3 font-semibold ${
-                  link.label === "Products"
-                    ? "text-orange-500"
-                    : "text-[#102b46]"
-                }`}
-              >
-                {link.label}
-              </Link>
-            ))}
-
-            <Link
-              href="/#contact"
-              onClick={() => setMenuOpen(false)}
-              className="mt-4 block rounded-md bg-orange-500 px-5 py-3 text-center font-bold text-white"
-            >
-              Get a Quote ↗
-            </Link>
-          </nav>
-        )}
-      </header>
-
-      {/* Products Page */}
-      <main className="min-h-screen bg-[#f5f7fa] px-5 py-12 md:py-16">
-        <div className="mx-auto max-w-7xl">
-          <div className="text-center">
-            <p className="font-semibold tracking-[3px] text-orange-500">
-              OUR PRODUCTS
-            </p>
-            <h1 className="mt-3 text-4xl font-black text-[#102b46]">
-              Our Products
-            </h1>
-            <p className="mt-4 text-gray-600">
-              Explore our range of quality polymer materials.
-            </p>
-          </div>
-
-          <div className="mt-12 grid items-start gap-8 md:grid-cols-4">
-            {/* Filters */}
-            <aside className="space-y-5 md:sticky md:top-24 md:max-h-[calc(100vh-120px)] md:overflow-y-auto md:pr-3">
-              <h2 className="text-xl font-bold text-[#102b46]">
-                Filters
-              </h2>
-
-              <FilterBox
-                title="Category"
-                open={categoryOpen}
-                onToggle={() => setCategoryOpen(!categoryOpen)}
-              >
-                {["Masterbatch", "Resin", "Compound"].map((item) => (
-                  <label
-                    key={item}
-                    className="flex cursor-pointer items-center gap-3 text-[#102b46]"
+            <div className="mt-10 grid items-start gap-8 md:grid-cols-4">
+              {/* Sidebar Filters */}
+              <aside className="space-y-5 md:sticky md:top-28">
+                <div className="flex items-center justify-between">
+                  <h3 className="text-lg font-black uppercase tracking-wide text-[#181614]">
+                    Filters
+                  </h3>
+                  <button
+                    type="button"
+                    onClick={clearFilters}
+                    className="text-sm font-bold text-[#00adee] hover:underline"
                   >
-                    <input
-                      type="checkbox"
-                      checked={categories.includes(item)}
-                      onChange={() =>
-                        toggleFilter(item, categories, setCategories)
-                      }
-                      className="h-4 w-4 accent-orange-500"
-                    />
-                    {item}
-                  </label>
-                ))}
-              </FilterBox>
-
-              <FilterBox
-                title="Product Type"
-                open={typeOpen}
-                onToggle={() => setTypeOpen(!typeOpen)}
-              >
-                {["Colour", "Raw Material", "Custom"].map((item) => (
-                  <label
-                    key={item}
-                    className="flex cursor-pointer items-center gap-3 text-[#102b46]"
-                  >
-                    <input
-                      type="checkbox"
-                      checked={types.includes(item)}
-                      onChange={() => toggleFilter(item, types, setTypes)}
-                      className="h-4 w-4 accent-orange-500"
-                    />
-                    {item}
-                  </label>
-                ))}
-              </FilterBox>
-
-              <FilterBox
-                title="Grade"
-                open={gradeOpen}
-                onToggle={() => setGradeOpen(!gradeOpen)}
-              >
-                {["PP", "HDPE", "LDPE", "LLDPE"].map((item) => (
-                  <label
-                    key={item}
-                    className="flex cursor-pointer items-center gap-3 text-[#102b46]"
-                  >
-                    <input
-                      type="checkbox"
-                      checked={grades.includes(item)}
-                      onChange={() => toggleFilter(item, grades, setGrades)}
-                      className="h-4 w-4 accent-orange-500"
-                    />
-                    {item}
-                  </label>
-                ))}
-              </FilterBox>
-
-              <FilterBox
-                title="Filter By Price"
-                open={priceOpen}
-                onToggle={() => setPriceOpen(!priceOpen)}
-              >
-                <div className="flex items-center gap-3">
-                  <label className="w-10 text-sm text-[#102b46]">
-                    ₹ Min
-                  </label>
-                  <input
-                    type="number"
-                    min="0"
-                    max={maxPrice}
-                    value={minPrice}
-                    onChange={(e) =>
-                      setMinPrice(e.target.value.replace(/^0+(?=\d)/, ""))
-                    }
-                    className="min-w-0 flex-1 rounded-md border border-gray-300 bg-white p-2 text-[#102b46]"
-                  />
+                    Clear All
+                  </button>
                 </div>
 
-                <div className="flex items-center gap-3">
-                  <label className="w-10 text-sm text-[#102b46]">
-                    ₹ Max
-                  </label>
-                  <input
-                    type="number"
-                    min={minPrice}
-                    value={maxPrice}
-                    onChange={(e) =>
-                      setMaxPrice(e.target.value.replace(/^0+(?=\d)/, ""))
-                    }
-                    className="min-w-0 flex-1 rounded-md border border-gray-300 bg-white p-2 text-[#102b46]"
-                  />
-                </div>
-              </FilterBox>
-
-              <button
-                onClick={clearFilters}
-                className="w-full rounded-lg bg-[#102b46] p-3 font-semibold text-white transition hover:bg-orange-500"
-              >
-                Clear All
-              </button>
-            </aside>
-
-            {/* Product Listing */}
-            <div className="md:col-span-3">
-              <p className="mb-5 text-gray-600">
-                {filteredProducts.length} Products Found
-              </p>
-
-              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {filteredProducts.map((product) => {
-                  const productId = product.gradeCode || product.name;
-                  const isSelected = selectedProducts.includes(productId);
-
-                  return (
-                    <div
-                      key={productId}
-                      className="overflow-hidden rounded-xl bg-white shadow transition hover:-translate-y-1 hover:shadow-lg"
+                <FilterBox
+                  title="Category"
+                  open={categoryOpen}
+                  onToggle={() => setCategoryOpen((prev) => !prev)}
+                >
+                  {["Masterbatch", "Resin", "Compound"].map((item) => (
+                    <label
+                      key={item}
+                      className="flex cursor-pointer items-center gap-3 text-sm font-medium text-[#181614]"
                     >
-                      <img
-                        src={product.image}
-                        alt={product.name}
-                        className="h-48 w-full object-cover"
+                      <input
+                        type="checkbox"
+                        checked={categories.includes(item)}
+                        onChange={() =>
+                          toggleFilter(item, categories, setCategories)
+                        }
+                        className="h-4 w-4 accent-[#00adee]"
                       />
+                      {item}
+                    </label>
+                  ))}
+                </FilterBox>
 
-                      <div className="p-5">
-                        <h3 className="text-xl font-bold text-[#102b46]">
-                          {product.name}
-                        </h3>
+                <FilterBox
+                  title="Product Type"
+                  open={typeOpen}
+                  onToggle={() => setTypeOpen((prev) => !prev)}
+                >
+                  {["Colour", "Raw Material", "Custom"].map((item) => (
+                    <label
+                      key={item}
+                      className="flex cursor-pointer items-center gap-3 text-sm font-medium text-[#181614]"
+                    >
+                      <input
+                        type="checkbox"
+                        checked={types.includes(item)}
+                        onChange={() => toggleFilter(item, types, setTypes)}
+                        className="h-4 w-4 accent-[#00adee]"
+                      />
+                      {item}
+                    </label>
+                  ))}
+                </FilterBox>
 
-                        <p className="mt-2 text-sm text-orange-500">
-                          {product.type}
-                        </p>
+                <FilterBox
+                  title="Grade"
+                  open={gradeOpen}
+                  onToggle={() => setGradeOpen((prev) => !prev)}
+                >
+                  {["PP", "PPCP", "HDPE", "LDPE", "LLDPE"].map((item) => (
+                    <label
+                      key={item}
+                      className="flex cursor-pointer items-center gap-3 text-sm font-medium text-[#181614]"
+                    >
+                      <input
+                        type="checkbox"
+                        checked={grades.includes(item)}
+                        onChange={() => toggleFilter(item, grades, setGrades)}
+                        className="h-4 w-4 accent-[#00adee]"
+                      />
+                      {item}
+                    </label>
+                  ))}
+                </FilterBox>
 
-                        {product.grade && product.gradeCode && (
-                          <div className="mt-3 rounded-lg bg-[#f5f7fa] p-3">
-                            <p className="text-sm text-gray-500">Grade</p>
-                            <p className="mt-1 font-bold text-[#102b46]">
-                              {product.grade}
-                            </p>
+                <button
+                  type="button"
+                  onClick={clearFilters}
+                  className="btn-sweep w-full bg-[#12100f] px-5 py-3.5 text-sm font-bold uppercase tracking-wider text-white transition"
+                >
+                  Reset Filters
+                </button>
+              </aside>
 
-                            <p className="mt-3 text-sm text-gray-500">
-                              Grade Code
-                            </p>
-                            <p className="mt-1 font-bold text-orange-500">
-                              {product.gradeCode}
-                            </p>
-                          </div>
-                        )}
+              {/* Product Grid */}
+              <div className="md:col-span-3">
+                <p className="mb-5 text-sm font-semibold uppercase tracking-wider text-[#797672]">
+                  {filteredProducts.length} Products Found
+                </p>
 
-                        <p className="mt-3 text-sm leading-6 text-gray-600">
-                          {product.description}
-                        </p>
+                <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                  {filteredProducts.map((product) => {
+                    const isSelected = selectedProducts.includes(product.id);
+                    return (
+                      <div
+                        key={product.id}
+                        className="flex flex-col border border-gray-200 bg-white transition hover:-translate-y-1 hover:border-[#00adee] hover:shadow-md"
+                      >
+                        <img
+                          src={product.image}
+                          alt={
+                            product.gradeCode
+                              ? `${product.name} ${product.gradeCode}`
+                              : product.name
+                          }
+                          className="h-48 w-full object-cover"
+                        />
 
-                        <div className="mt-5 flex items-center justify-between gap-3">
-                          <span className="text-xl font-bold text-red-600">
-                            ₹{product.price}
+                        <div className="flex flex-1 flex-col p-5">
+                          <span className="text-xs font-bold uppercase tracking-widest text-[#00adee]">
+                            {product.type}
                           </span>
+                          <h3 className="mt-1 text-xl font-bold text-[#181614]">
+                            {product.name}
+                          </h3>
 
+                          {product.grade && product.gradeCode && (
+                            <div className="mt-3 grid grid-cols-2 gap-2 border border-gray-200 bg-[#f7f7f7] p-3">
+                              <div>
+                                <p className="text-[11px] font-bold uppercase tracking-wider text-[#797672]">
+                                  Grade
+                                </p>
+                                <p className="mt-0.5 font-bold text-[#181614]">
+                                  {product.grade}
+                                </p>
+                              </div>
+                              <div>
+                                <p className="text-[11px] font-bold uppercase tracking-wider text-[#797672]">
+                                  Code
+                                </p>
+                                <p className="mt-0.5 font-bold text-[#00adee]">
+                                  {product.gradeCode}
+                                </p>
+                              </div>
+                            </div>
+                          )}
+
+                          <p className="mt-3 flex-1 text-sm leading-6 text-[#797672]">
+                            {product.description}
+                          </p>
+
+                          <div className="mt-5 flex items-center justify-between gap-3 border-t border-gray-100 pt-4">
+                            {product.datasheetUrl ? (
+                              <a
+                                href={product.datasheetUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-xs font-bold uppercase tracking-wider text-[#181614] underline decoration-[#00adee] underline-offset-4 transition hover:text-[#00adee]"
+                              >
+                                Datasheet PDF
+                              </a>
+                            ) : (
+                              <Link
+                                href="/productDetails"
+                                className="text-xs font-bold uppercase tracking-wider text-[#797672] transition hover:text-[#00adee]"
+                              >
+                                Specifications
+                              </Link>
+                            )}
+
+                            <button
+                              type="button"
+                              onClick={() => toggleProduct(product)}
+                              className={`px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition ${
+                                isSelected
+                                  ? "bg-[#12100f] ring-2 ring-[#00adee]"
+                                  : "bg-[#00adee] hover:bg-[#2b2c2e]"
+                              }`}
+                            >
+                              {isSelected ? "Added ✓" : "Add to Quote"}
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+
+                  {filteredProducts.length === 0 && (
+                    <p className="col-span-full border border-gray-200 bg-white p-10 text-center font-medium text-[#797672]">
+                      No products found. Try changing your filters.
+                    </p>
+                  )}
+                </div>
+
+                {/* Selected Products Bar */}
+                {selectedProducts.length > 0 && (
+                  <div className="mt-8 border-[3px] border-[#00adee] bg-white p-6">
+                    <h3 className="text-lg font-black uppercase text-[#181614]">
+                      Selected Grades for Quote ({selectedProducts.length})
+                    </h3>
+
+                    <ul className="mt-4 space-y-2 text-sm font-medium text-[#181614]">
+                      {selectedProductDetails.map((product) => (
+                        <li
+                          key={product.id}
+                          className="flex items-center justify-between gap-3 border-b border-gray-100 pb-2"
+                        >
+                          <span>
+                            {product.name}
+                            {product.gradeCode && ` — ${product.gradeCode}`}
+                          </span>
                           <button
                             type="button"
                             onClick={() => toggleProduct(product)}
-                            className={`rounded-lg px-6 py-3 font-semibold text-white transition ${
-                              isSelected
-                                ? "bg-orange-500"
-                                : "bg-[#0056b3] hover:bg-[#102b46]"
-                            }`}
+                            className="text-xs font-bold uppercase text-red-600 hover:underline"
                           >
-                            {isSelected ? "Added ✓" : "Add"}
+                            Remove
                           </button>
-                        </div>
-                      </div>
-                    </div>
-                  );
-                })}
+                        </li>
+                      ))}
+                    </ul>
 
-                {filteredProducts.length === 0 && (
-                  <p className="col-span-full rounded-xl bg-white p-8 text-center text-gray-500">
-                    No products found. Try changing your filters.
-                  </p>
+                    <Link
+                      href={`/quote?selectedProducts=${encodeURIComponent(
+                        quoteSelectionParam
+                      )}`}
+                      className="btn-sweep mt-5 block bg-[#00adee] px-6 py-4 text-center text-sm font-bold uppercase tracking-wider text-white transition"
+                    >
+                      Continue to Quote Request
+                    </Link>
+                  </div>
                 )}
               </div>
-
-              {/* Selected Products - Outside Product Grid */}
-              {selectedProducts.length > 0 && (
-                <div className="mt-8 rounded-xl bg-white p-5 shadow">
-                  <h3 className="text-lg font-bold text-[#102b46]">
-                    Selected Products ({selectedProducts.length})
-                  </h3>
-
-                  <ul className="mt-3 space-y-2 text-gray-600">
-                    {selectedProductDetails.map((product) => (
-                      <li
-                        key={product.gradeCode || product.name}
-                        className="flex items-center justify-between gap-3"
-                      >
-                        <span>
-                          {product.name}
-                          {product.gradeCode && ` - ${product.gradeCode}`}
-                        </span>
-
-                        <button
-                          type="button"
-                          onClick={() => toggleProduct(product)}
-                          className="text-sm font-semibold text-red-500 hover:underline"
-                        >
-                          Remove
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <Link
-                    href={`/?selectedProducts=${encodeURIComponent(
-                      enquiryProducts
-                    )}#contact`}
-                    className="mt-5 block rounded-lg bg-[#102b46] px-5 py-3 text-center font-semibold text-white hover:bg-orange-500"
-                  >
-                    Continue to Enquiry
-                  </Link>
-                </div>
-              )}
             </div>
           </div>
-        </div>
+        </section>
+
+        {/* Brand & Partner Visual Showcase (from indraspolymers.com/products) */}
+        <section className="bg-white py-16 md:py-20">
+          <div className="mx-auto max-w-7xl px-5">
+            <div className="text-center">
+              <FramedSubtitle>Polymer Portfolio</FramedSubtitle>
+              <h2 className="mt-4 text-3xl font-black uppercase tracking-tight text-[#181614] sm:text-4xl">
+                COMPLETE POLYMER PRODUCT RANGE
+              </h2>
+            </div>
+
+            <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+              {showcaseImages.map((src, index) => (
+                <Link
+                  key={src}
+                  href="/productDetails"
+                  className="group overflow-hidden border border-gray-200 bg-white p-4 transition hover:border-[#00adee] hover:shadow-md"
+                >
+                  <img
+                    src={src}
+                    alt={`Indras Polymers product showcase ${index + 1}`}
+                    className="h-56 w-full object-contain transition duration-300 group-hover:scale-105"
+                  />
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
       </main>
-    </>
+
+      <SiteFooter />
+    </div>
   );
 }
