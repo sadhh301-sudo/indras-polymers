@@ -1,47 +1,89 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { BrandLogo } from "./BrandLogo";
+import { companyInfo } from "../data/company";
+import { ArrowUpIcon, MailIcon, MapPinIcon, PhoneIcon } from "./Icons";
 
 const footerLinks = [
-  { label: "About", href: "/about" },
+  { label: "Home", href: "/" },
+  { label: "About Us", href: "/about" },
   { label: "Infrastructure", href: "/infrastructure" },
-  { label: "Products", href: "/products" },
-  { label: "Polymers", href: "/productDetails" },
+  { label: "Product Catalog", href: "/products" },
+  { label: "Grades & Datasheets", href: "/product-details" },
+  { label: "Request a Quote", href: "/quote" },
   { label: "Contact", href: "/contact" },
 ];
 
+const polymerFamilies = [
+  { label: "PP Homopolymers", href: "/products?grade=PP" },
+  { label: "PP Copolymers (PPCP)", href: "/products?grade=PPCP" },
+  { label: "HDPE Resins", href: "/products?grade=HDPE" },
+  { label: "LDPE Resins", href: "/products?grade=LDPE" },
+  { label: "LLDPE Resins", href: "/products?grade=LLDPE" },
+  { label: "Masterbatches & Compounds", href: "/products?category=Masterbatch" },
+];
+
 export function SiteFooter() {
+  const [showScrollTop, setShowScrollTop] = useState(false);
+
+  useEffect(() => {
+    function onScroll() {
+      setShowScrollTop(window.scrollY > 360);
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
     <>
-      <footer className="bg-[#12100f] text-white">
-        <div className="mx-auto max-w-7xl px-5 pb-12 pt-20 md:pt-24">
-          <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-3">
+      <footer className="border-t border-white/10 bg-[#12100f] text-white">
+        <div className="mx-auto max-w-7xl px-5 pb-14 pt-16 md:pt-20">
+          <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
             {/* About Widget */}
-            <div>
+            <div className="lg:col-span-4">
               <BrandLogo />
-              <p className="mt-6 text-justify text-[15px] leading-7 text-[#9a9693]">
-                We assist our customers to discover, plan and manage their
-                production with wide range of grades &amp; ideas, by which they
-                get to use the right material for the right product at the right
-                production measure.
+              <p className="mt-5 text-sm leading-7 text-white/70">
+                {companyInfo.summary}
               </p>
+              <div className="mt-5 inline-flex items-center gap-2 border border-[#00adee]/30 bg-[#00adee]/10 px-3 py-1.5 font-mono text-xs font-medium text-[#00adee]">
+                Reliance Industries Limited · Madras Region Partner
+              </div>
             </div>
 
             {/* Links Widget */}
-            <div>
-              <h3 className="text-xl font-bold uppercase tracking-wide text-white">
-                LINKS
+            <div className="lg:col-span-2">
+              <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-[#00adee]">
+                Navigation
               </h3>
-              <ul className="mt-6 space-y-3 text-[15px] text-[#9a9693]">
+              <ul className="mt-5 space-y-2.5 text-sm text-white/75">
                 {footerLinks.map((item) => (
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      className="inline-flex items-center gap-2 transition hover:text-[#00adee]"
+                      className="transition hover:text-[#00adee]"
                     >
-                      <span className="text-[#00adee]">▸</span>
-                      <span>{item.label}</span>
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Polymer Families */}
+            <div className="lg:col-span-3">
+              <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-[#00adee]">
+                Polymer Families
+              </h3>
+              <ul className="mt-5 space-y-2.5 text-sm text-white/75">
+                {polymerFamilies.map((item) => (
+                  <li key={item.label}>
+                    <Link
+                      href={item.href}
+                      className="transition hover:text-[#00adee]"
+                    >
+                      {item.label}
                     </Link>
                   </li>
                 ))}
@@ -49,48 +91,66 @@ export function SiteFooter() {
             </div>
 
             {/* Contact Widget */}
-            <div>
-              <h3 className="text-xl font-bold uppercase tracking-wide text-white">
-                CONTACT
+            <div className="lg:col-span-3">
+              <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-[#00adee]">
+                Contact
               </h3>
-              <div className="mt-6 divide-y divide-[#302e2c] text-[15px] text-[#9a9693]">
-                <div className="flex items-start gap-3 pb-4">
-                  <span className="text-base text-[#00adee]">📍</span>
-                  <span>
-                    63, Shanmuga Nagar, Sri Nagar Extn, Coimbatore - 641001.
-                  </span>
+              <div className="mt-5 space-y-4 text-sm text-white/75">
+                <div className="flex items-start gap-3">
+                  <MapPinIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#00adee]" />
+                  <span>{companyInfo.address}</span>
                 </div>
-                <div className="flex items-start gap-3 py-4">
-                  <span className="text-base text-[#00adee]">✉</span>
+                <div className="flex items-start gap-3">
+                  <MailIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#00adee]" />
                   <a
-                    href="mailto:indraspolymer@yahoo.com"
+                    href={`mailto:${companyInfo.email}`}
                     className="transition hover:text-[#00adee]"
                   >
-                    indraspolymer@yahoo.com
+                    {companyInfo.email}
                   </a>
                 </div>
-                <div className="flex items-start gap-3 pt-4">
-                  <span className="text-base text-[#00adee]">☎</span>
-                  <span>+91 90036 52225 , +91 99443 59911</span>
+                <div className="flex items-start gap-3">
+                  <PhoneIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#00adee]" />
+                  <div className="space-y-1">
+                    <a
+                      href={companyInfo.primaryPhoneHref}
+                      className="block transition hover:text-[#00adee]"
+                    >
+                      {companyInfo.phones[0]}
+                    </a>
+                    <a
+                      href={companyInfo.secondaryPhoneHref}
+                      className="block transition hover:text-[#00adee]"
+                    >
+                      {companyInfo.phones[1]}
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        <div className="border-t border-[#302e2c] bg-[#12100f] px-5 py-6 text-center text-[15px] text-[#9a9693]">
-          © Copyright 2026 | All Rights reserved.
+        <div className="border-t border-white/10 bg-[#0b0a09] px-5 py-5 text-xs text-white/60">
+          <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 sm:flex-row">
+            <p>© Copyright 2026 Indras Polymers. All Rights Reserved.</p>
+            <p className="font-mono text-[11px] uppercase tracking-wider text-white/50">
+              Coimbatore · Southern India Polymer Supply
+            </p>
+          </div>
         </div>
       </footer>
 
-      <button
-        type="button"
-        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-        aria-label="Scroll to top"
-        className="fixed bottom-6 right-6 z-40 flex h-12 w-12 items-center justify-center rounded-full border-2 border-dashed border-[#00adee] bg-[#12100f]/90 text-lg font-bold text-[#00adee] shadow-lg transition hover:bg-[#00adee] hover:text-white"
-      >
-        ↑
-      </button>
+      {showScrollTop && (
+        <button
+          type="button"
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          aria-label="Scroll to top"
+          className="fixed bottom-24 right-5 z-30 flex h-11 w-11 items-center justify-center border border-[#00adee]/50 bg-[#12100f]/90 text-[#00adee] shadow-lg backdrop-blur transition hover:bg-[#00adee] hover:text-white sm:bottom-6"
+        >
+          <ArrowUpIcon className="h-5 w-5" />
+        </button>
+      )}
     </>
   );
 }

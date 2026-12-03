@@ -1,47 +1,40 @@
 import type { Metadata } from "next";
-import { SiteHeader } from "../components/SiteHeader";
-import { SiteFooter } from "../components/SiteFooter";
+import Link from "next/link";
 import { PageBanner } from "../components/PageBanner";
 import { FramedSubtitle } from "../components/FramedSubtitle";
 import { MottoSection } from "../components/MottoSection";
+import {
+  companyMilestones,
+  companyValues,
+  leadershipPrinciples,
+} from "../data/company";
+import { ArrowRightIcon, CheckIcon, ShieldCheckIcon } from "../components/Icons";
 
 export const metadata: Metadata = {
-  title: "About | Indras Polymers",
+  title: "About Us",
   description:
     "Learn about Indras Polymers, our Reliance Industries Limited partnership, vision, mission, values, and leadership principles.",
 };
 
-const values = [
-  "Customer-first mindset built on trust and reliability.",
-  "Consistent quality across every polymer grade delivered.",
-  "Transparent communication and responsive technical guidance.",
-  "Continuous improvement in warehousing and logistics.",
-];
-
-const leadershipPrinciples = [
-  "Earn customer trust through consistent delivery and grade availability.",
-  "Support manufacturers with the right raw material for every product.",
-  "Lead with operational discipline and accountable dispatch teams.",
-  "Grow alongside our partners across Southern India.",
-];
-
 export default function AboutPage() {
   return (
-    <div className="flex min-h-screen flex-col bg-white text-[#797672]">
-      <SiteHeader />
+    <div className="bg-white text-[#5f5b57]">
+      <PageBanner
+        title="ABOUT INDRAS POLYMERS"
+        breadcrumb="About"
+        subtitle="Decades of polymer raw material expertise serving commercial and industrial plastic manufacturers across Southern India."
+      />
 
-      <main className="flex-1">
-        <PageBanner title="ABOUT" breadcrumb="ABOUT" />
-
-        {/* Company Profile */}
-        <section className="bg-white pb-12 pt-20 md:pt-24">
-          <div className="mx-auto max-w-7xl px-5">
+      {/* Company Profile & Milestones */}
+      <section className="bg-white py-16 md:py-24">
+        <div className="mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-12">
+          <div className="lg:col-span-6">
             <FramedSubtitle>Who We Are</FramedSubtitle>
-            <h2 className="mt-5 text-3xl font-black uppercase tracking-tight text-[#181614] sm:text-5xl">
-              INDRAS POLYMERS
+            <h2 className="mt-5 text-3xl font-black uppercase tracking-tight text-[#12100f] sm:text-5xl">
+              TRUSTED POLYMER SUPPLY PARTNER
             </h2>
 
-            <div className="mt-6 space-y-5 text-justify text-base leading-8 text-[#797672]">
+            <div className="mt-6 space-y-5 text-base leading-8 text-[#5f5b57]">
               <p>
                 Indras Polymers was established with a commitment to serve the
                 raw material requirements of commercial and industrial plastic
@@ -59,86 +52,147 @@ export default function AboutPage() {
                 industry knowledge with reliable supply.
               </p>
             </div>
+
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link
+                href="/products"
+                className="btn-sweep inline-flex items-center gap-2 bg-[#00adee] px-7 py-4 text-xs font-bold uppercase tracking-wider text-white transition"
+              >
+                <span>Browse Polymer Grades</span>
+                <ArrowRightIcon className="h-4 w-4" />
+              </Link>
+              <Link
+                href="/infrastructure"
+                className="inline-flex items-center gap-2 border border-gray-300 px-7 py-4 text-xs font-bold uppercase tracking-wider text-[#12100f] transition hover:border-[#00adee] hover:text-[#00adee]"
+              >
+                <span>Our Infrastructure</span>
+              </Link>
+            </div>
           </div>
-        </section>
 
-        {/* Vision and Mission */}
-        <section className="bg-[#f7f7f7] py-16 md:py-20">
-          <div className="mx-auto max-w-7xl px-5">
-            <FramedSubtitle>Direction</FramedSubtitle>
-            <h2 className="mt-5 text-3xl font-black uppercase tracking-tight text-[#181614] sm:text-4xl">
-              VISION AND MISSION
-            </h2>
+          <div className="lg:col-span-6">
+            <div className="border border-gray-200 bg-[#f4f7f9] p-6 sm:p-8">
+              <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#008fc7]">
+                Growth Timeline
+              </p>
+              <h3 className="mt-2 text-2xl font-black uppercase text-[#12100f]">
+                KEY MILESTONES
+              </h3>
 
-            <div className="mt-10 grid gap-8 md:grid-cols-2">
-              <div className="border-t-4 border-[#00adee] bg-white p-8 shadow-sm">
-                <h3 className="text-2xl font-black uppercase text-[#181614]">
-                  Our Vision
-                </h3>
-                <p className="mt-4 text-base leading-8 text-[#797672]">
-                  To be the most trusted one-stop polymer raw material partner
-                  for manufacturers across Southern India, delivering assured
-                  quality, timely availability, and enduring value.
-                </p>
-              </div>
-
-              <div className="border-t-4 border-[#00adee] bg-white p-8 shadow-sm">
-                <h3 className="text-2xl font-black uppercase text-[#181614]">
-                  Our Mission
-                </h3>
-                <p className="mt-4 text-base leading-8 text-[#797672]">
-                  To empower our 250+ industrial and commercial clients with the
-                  right polymer grades, dedicated warehousing, and dependable
-                  dispatch logistics that keep their production lines moving.
-                </p>
+              <div className="mt-6 space-y-5 border-l-2 border-[#00adee]/40 pl-6">
+                {companyMilestones.map((item) => (
+                  <div key={item.year} className="relative">
+                    <span
+                      className="absolute -left-[31px] top-1.5 h-3 w-3 border-2 border-[#00adee] bg-white"
+                      aria-hidden="true"
+                    />
+                    <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#008fc7]">
+                      {item.year}
+                    </span>
+                    <h4 className="mt-0.5 text-base font-bold text-[#12100f]">
+                      {item.title}
+                    </h4>
+                    <p className="mt-1 text-sm leading-6 text-[#5f5b57]">
+                      {item.description}
+                    </p>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Values & Leadership */}
-        <section className="bg-white py-16 md:py-20">
-          <div className="mx-auto grid max-w-7xl gap-10 px-5 md:grid-cols-2">
-            <div>
-              <h3 className="text-2xl font-black uppercase text-[#181614]">
+      {/* Vision and Mission */}
+      <section className="bg-[#f4f7f9] py-16 md:py-24">
+        <div className="mx-auto max-w-7xl px-5">
+          <FramedSubtitle>Direction</FramedSubtitle>
+          <h2 className="mt-4 text-3xl font-black uppercase tracking-tight text-[#12100f] sm:text-4xl">
+            VISION AND MISSION
+          </h2>
+
+          <div className="mt-10 grid gap-8 md:grid-cols-2">
+            <div className="border border-gray-200 border-t-4 border-t-[#00adee] bg-white p-8 shadow-sm">
+              <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#008fc7]">
+                01 / Vision
+              </span>
+              <h3 className="mt-2 text-2xl font-black uppercase text-[#12100f]">
+                Our Vision
+              </h3>
+              <p className="mt-4 text-base leading-8 text-[#5f5b57]">
+                To be the most trusted one-stop polymer raw material partner for
+                manufacturers across Southern India, delivering assured quality,
+                timely availability, and enduring value.
+              </p>
+            </div>
+
+            <div className="border border-gray-200 border-t-4 border-t-[#12100f] bg-white p-8 shadow-sm">
+              <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#008fc7]">
+                02 / Mission
+              </span>
+              <h3 className="mt-2 text-2xl font-black uppercase text-[#12100f]">
+                Our Mission
+              </h3>
+              <p className="mt-4 text-base leading-8 text-[#5f5b57]">
+                To empower our 250+ industrial and commercial clients with the
+                right polymer grades, dedicated warehousing, and dependable
+                dispatch logistics that keep their production lines moving.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Values & Leadership */}
+      <section className="bg-white py-16 md:py-24">
+        <div className="mx-auto grid max-w-7xl gap-10 px-5 md:grid-cols-2">
+          <div className="border border-gray-200 bg-[#f4f7f9] p-8">
+            <div className="flex items-center gap-3">
+              <ShieldCheckIcon className="h-6 w-6 text-[#00adee]" />
+              <h3 className="text-2xl font-black uppercase text-[#12100f]">
                 Our Values
               </h3>
-              <ul className="mt-6 space-y-3">
-                {values.map((item) => (
-                  <li
-                    key={item}
-                    className="flex items-start gap-3 text-base leading-7 text-[#797672]"
-                  >
-                    <span className="mt-0.5 font-bold text-[#00adee]">✓</span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
             </div>
+            <ul className="mt-6 space-y-4">
+              {companyValues.map((item) => (
+                <li
+                  key={item}
+                  className="flex items-start gap-3 text-base leading-7 text-[#12100f]"
+                >
+                  <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center bg-[#00adee] text-white">
+                    <CheckIcon className="h-3.5 w-3.5" />
+                  </span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-            <div>
-              <h3 className="text-2xl font-black uppercase text-[#181614]">
+          <div className="border border-gray-200 bg-[#12100f] p-8 text-white">
+            <div className="flex items-center gap-3">
+              <ShieldCheckIcon className="h-6 w-6 text-[#00adee]" />
+              <h3 className="text-2xl font-black uppercase text-white">
                 Our Leadership Principles
               </h3>
-              <ul className="mt-6 space-y-3">
-                {leadershipPrinciples.map((item) => (
-                  <li
-                    key={item}
-                    className="flex items-start gap-3 text-base leading-7 text-[#797672]"
-                  >
-                    <span className="mt-0.5 font-bold text-[#00adee]">✓</span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
             </div>
+            <ul className="mt-6 space-y-4">
+              {leadershipPrinciples.map((item) => (
+                <li
+                  key={item}
+                  className="flex items-start gap-3 text-base leading-7 text-white/85"
+                >
+                  <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center bg-[#00adee] text-[#12100f]">
+                    <CheckIcon className="h-3.5 w-3.5" />
+                  </span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <MottoSection />
-      </main>
-
-      <SiteFooter />
+      <MottoSection />
     </div>
   );
 }

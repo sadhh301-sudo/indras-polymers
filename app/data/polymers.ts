@@ -17,11 +17,16 @@ export type PolymerCategoryGroup = {
 
 export type CatalogProduct = {
   id: string;
+  slug: string;
   name: string;
+  quoteLabel: string;
   category: "Masterbatch" | "Resin" | "Compound";
   type: "Colour" | "Raw Material" | "Custom";
   image: string;
   description: string;
+  applicationSummary: string;
+  categoryGroupId?: string;
+  categoryGroupTitle?: string;
   grade?: string;
   gradeCode?: string;
   datasheetUrl?: string;
@@ -335,51 +340,106 @@ export const polymerCategories: PolymerCategoryGroup[] = [
   },
 ];
 
+function toSlug(value: string) {
+  return value
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+}
+
 export const catalogProducts: CatalogProduct[] = [
   {
     id: "Masterbatches",
+    slug: "masterbatches",
     name: "Masterbatches",
+    quoteLabel: "Masterbatches",
     category: "Masterbatch",
     type: "Colour",
-    image: "/products/masterbatch.jpg",
+    image: "/images/brand/masterbatch-trays.jpg",
     description:
       "High-quality colour and additive masterbatch solutions for diverse plastic applications.",
+    applicationSummary: "Colouring, UV stabilization, slip/antiblock & additive dosing",
   },
   ...polymerCategories.flatMap((group) =>
     group.grades.map((grade) => ({
       id: grade.code,
+      slug: toSlug(`${group.gradeFamily}-${grade.code}`),
       name: `${group.gradeFamily} Polymer Resin`,
+      quoteLabel: `${group.gradeFamily} ${grade.code}`,
       category: "Resin" as const,
       type: "Raw Material" as const,
       image: grade.image,
+      categoryGroupId: group.id,
+      categoryGroupTitle: group.title,
       grade: group.gradeFamily,
       gradeCode: grade.code,
       datasheetUrl: grade.datasheetUrl,
       description: `${group.shortTitle} (${grade.displayName}) — ${grade.application}.`,
+      applicationSummary: grade.application,
     }))
   ),
   {
     id: "Polymer Compounds",
+    slug: "polymer-compounds",
     name: "Polymer Compounds",
+    quoteLabel: "Polymer Compounds",
     category: "Compound",
     type: "Custom",
-    image: "/products/compound.jpg",
+    image: "/images/brand/injection-molding.jpg",
     description:
       "Customized polymer compound solutions for industrial manufacturing requirements.",
+    applicationSummary: "Filled, reinforced & tailored compound formulations",
   },
 ];
 
-export const showcaseImages = [
-  "https://indraspolymers.com/assets/images/products/3.png",
-  "https://indraspolymers.com/assets/images/products/2.png",
-  "https://indraspolymers.com/assets/images/products/1.png",
-  "https://indraspolymers.com/assets/images/products/4.png",
-  "https://indraspolymers.com/assets/images/products/5.png",
-  "https://indraspolymers.com/assets/images/products/6.png",
-  "https://indraspolymers.com/assets/images/products/7.png",
-  "https://indraspolymers.com/assets/images/products/8.png",
-  "https://indraspolymers.com/assets/images/products/9.png",
-  "https://indraspolymers.com/assets/images/products/10.png",
-  "https://indraspolymers.com/assets/images/products/11.png",
-  "https://indraspolymers.com/assets/images/products/12.png",
+export function getProductBySlug(slug: string): CatalogProduct | undefined {
+  return catalogProducts.find(
+    (product) =>
+      product.slug === slug.toLowerCase() ||
+      product.id.toLowerCase() === slug.toLowerCase()
+  );
+}
+
+export function getSiblingProducts(product: CatalogProduct): CatalogProduct[] {
+  if (!product.categoryGroupId) {
+    return catalogProducts.filter((item) => item.category !== "Resin");
+  }
+  return catalogProducts.filter(
+    (item) => item.categoryGroupId === product.categoryGroupId
+  );
+}
+
+export const capabilityShowcase = [
+  {
+    src: "/images/brand/hero-pellets.jpg",
+    title: "Virgin Polypropylene & Polyethylene",
+    tag: "PP · PPCP · HDPE · LDPE · LLDPE",
+    description:
+      "Consistent resin grades for injection molding, film extrusion, woven sacks, and blow molding.",
+    href: "/products?category=Resin",
+  },
+  {
+    src: "/images/brand/masterbatch-trays.jpg",
+    title: "Colour & Additive Masterbatches",
+    tag: "Masterbatch",
+    description:
+      "Precision dispersion colour concentrates and functional additive formulations.",
+    href: "/products?category=Masterbatch",
+  },
+  {
+    src: "/images/brand/injection-molding.jpg",
+    title: "Engineered Polymer Compounds",
+    tag: "Custom Compounding",
+    description:
+      "Tailored compound blends built for stiffness, impact resistance, and industrial durability.",
+    href: "/products?category=Compound",
+  },
+  {
+    src: "/images/brand/warehouse-hub.jpg",
+    title: "350T Stock & 20,000 Sq. Ft. Hub",
+    tag: "Puttuviki Logistics",
+    description:
+      "Grade-segregated warehousing and dedicated dispatch across Southern India.",
+    href: "/infrastructure",
+  },
 ];
